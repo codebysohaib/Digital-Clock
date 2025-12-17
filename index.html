@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body{
+            background-color: #1e1e1e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .clock-container{
+            background-color: #2b2b2b;
+            padding: 2rem 4vw;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.501);
+            border: 2px solid #333;
+            text-align: center;
+            max-width: 90%;
+            width: fit-content;
+
+        }
+        #clock{
+            color: #00f2ff;
+            text-shadow: 0 0 20px #00f2ff;
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: larger;
+        }
+        .title{
+            margin-top: 10px;
+            color: #00f2ff;
+            text-shadow: 0 0 20px #00f2ff;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <div id="clock">00 : 00 : 00</div>
+        <div class="title">CodeBySohaib</div>
+    </div>
+    
+    <script>
+
+        function showtime(){
+            let date = new Date(); // date is a builtin funtion that have both date and time
+            
+            let h = date.getHours();
+            let m = date.getMinutes();
+            let s = date.getSeconds();
+
+            if(h<10){
+                h="0"+h;
+            }
+            if(m<10){
+                m="0"+m;
+            }
+            if(s<10){
+                s="0"+s;
+            }
+
+            let time= h+":"+m+":"+s;
+
+            document.getElementById('clock').innerText=time;
+
+            setTimeout(showtime , 1000);
+
+        };
+
+        // lets call time Function
+        showtime();
+    </script>
+</body>
+</html>
